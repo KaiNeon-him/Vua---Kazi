@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { jobs } from '../lib/api';
 import JobCard from '../components/JobCard';
-import { Search, MapPin as MapPinIcon, Grid, List } from 'lucide-react';
+import { Search, MapPin as MapPinIcon, Grid, List, Briefcase, DollarSign, Clock, Building2 } from 'lucide-react';
 
 export default function Home() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -63,58 +63,78 @@ export default function Home() {
   }
 
   if (loading) return (
-    <div className="max-w-7xl mx-auto px-4 py-12 text-center">
-      <div className="flex h-6 w-6 rounded-full border-2 border-brand-600 border-t-transparent animate-spin mx-auto mb-4"></div>
-      <p className="text-gray-500">Loading jobs&hellip;</p>
+    <div className="container-wide section">
+      <div className="flex flex-col items-center justify-center py-20">
+        <div className="flex h-8 w-8 rounded-full border-2 border-brand-600 border-t-transparent animate-spin mb-4"></div>
+        <p className="text-gray-500">Loading jobs&hellip;</p>
+      </div>
     </div>
   );
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="text-center mb-10">
-        <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">Find your next opportunity</h1>
-        <p className="text-gray-600 max-w-2xl mx-auto">Search {total.toLocaleString()} jobs from entry-level to executive, across every industry and income level.</p>
-      </div>
-
-      <div className="card mb-8">
-        <form className="grid grid-cols-1 md:grid-cols-4 gap-4" onSubmit={(e) => { e.preventDefault(); loadJobs(); }}>
-          <div className="col-span-1 md:col-span-2 relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
-            <input className="input pl-10" placeholder="Job title, skills, or company" value={params.q} onChange={(e) => setParam('q', e.target.value)} />
+    <div className="container-wide">
+      <section className="section">
+        <div className="text-center mb-12">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 text-brand-700 text-sm font-semibold mb-6 border border-brand-100">
+            <Building2 className="h-4 w-4" /> {total.toLocaleString()} jobs available
           </div>
-          <div className="relative">
-            <MapPinIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
-            <input className="input pl-10" placeholder="Location or remote" value={params.location} onChange={(e) => setParam('location', e.target.value)} />
-          </div>
-          <select className="input" value={params.category} onChange={(e) => setParam('category', e.target.value)}>
-            <option value="">All categories</option>
-            {categories.map(c => <option key={c} value={c}>{c}</option>)}
-          </select>
-          <select className="input" value={params.job_type} onChange={(e) => setParam('job_type', e.target.value)}>
-            <option value="">Job type</option>
-            {jobTypes.map(t => <option key={t} value={t}>{t}</option>)}
-          </select>
-          <button className="btn-primary col-span-1 md:col-span-1">Search</button>
-        </form>
-        <div className="mt-4 flex flex-wrap gap-2 text-sm">
-          <button onClick={() => setParam('remote', params.remote ? '' : 'true')} className={`px-3 py-1.5 rounded-lg border ${params.remote ? 'bg-brand-600 border-brand-600 text-white' : 'border-gray-300 text-gray-600 hover:bg-gray-50'}`}>Remote only</button>
-          <button onClick={() => setView(view === 'grid' ? 'list' : 'grid')} className="px-3 py-1.5 rounded-lg border border-gray-300 text-gray-600 hover:bg-gray-50">{view === 'grid' ? <List className="h-4 w-4 mr-1" /> : <Grid className="h-4 w-4 mr-1" />}List view</button>
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4 tracking-tight">Find your next opportunity</h1>
+          <p className="text-lg text-gray-600 max-w-2xl mx-auto">Search jobs from entry-level to executive, across every industry and income level.</p>
         </div>
-      </div>
 
-      <div className="flex items-center justify-between mb-4">
-        <h2 className="text-lg font-bold text-gray-900">{total.toLocaleString()} results</h2>
-      </div>
+        <div className="card">
+          <form className="grid grid-cols-1 md:grid-cols-3 gap-4" onSubmit={(e) => { e.preventDefault(); loadJobs(); }}>
+            <div className="relative">
+              <Search className="input-icon" />
+              <input className="input pl-10" placeholder="Job title, skills, or company" value={params.q} onChange={(e) => setParam('q', e.target.value)} />
+            </div>
+            <div className="relative">
+              <MapPinIcon className="input-icon" />
+              <input className="input pl-10" placeholder="Location or remote" value={params.location} onChange={(e) => setParam('location', e.target.value)} />
+            </div>
+            <div className="flex items-end">
+              <button className="btn-primary w-full">Search jobs</button>
+            </div>
+          </form>
+          <div className="mt-4 flex flex-wrap gap-2 text-sm">
+            <button onClick={() => setParam('remote', params.remote ? '' : 'true')} className={`px-3 py-1.5 rounded-lg border ${params.remote ? 'bg-brand-600 border-brand-600 text-white' : 'border-gray-300 text-gray-600 hover:bg-gray-50'}`}>Remote only</button>
+            <button onClick={() => setView(view === 'grid' ? 'list' : 'grid')} className="px-3 py-1.5 rounded-lg border border-gray-300 text-gray-600 hover:bg-gray-50">{view === 'grid' ? <List className="h-4 w-4 mr-1" /> : <Grid className="h-4 w-4 mr-1" />}List view</button>
+          </div>
+        </div>
+      </section>
 
-      <div className={view === 'grid' ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6' : 'space-y-4'}>
-        {jobsList.map(job => (
-          <JobCard key={job.id} job={job} />
-        ))}
-      </div>
+      <section className="section">
+        <div className="flex items-center justify-between mb-6">
+          <div>
+            <h2 className="text-xl font-bold text-gray-900">Featured jobs</h2>
+            <p className="text-sm text-gray-500">{total.toLocaleString()} results</p>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Sort by</span>
+            <select className="input w-auto text-sm border-gray-200 focus:ring-brand-500">
+              <option>Newest first</option>
+              <option>Salary: high to low</option>
+              <option>Salary: low to high</option>
+            </select>
+          </div>
+        </div>
 
-      {jobsList.length === 0 && !loading && (
-        <div className="text-center py-16 text-gray-500">No jobs match your search. Try adjusting your filters.</div>
-      )}
+        <div className={view === 'grid' ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6' : 'space-y-4'}>
+          {jobsList.map(job => (
+            <JobCard key={job.id} job={job} />
+          ))}
+        </div>
+
+        {jobsList.length === 0 && !loading && (
+          <div className="py-20 text-center">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gray-100 text-gray-400 mx-auto mb-4">
+              <Briefcase className="h-6 w-6" />
+            </div>
+            <h3 className="text-lg font-bold text-gray-900 mb-2">No jobs found</h3>
+            <p className="text-gray-500 max-w-sm mx-auto">Try adjusting your filters or search terms to see more results.</p>
+          </div>
+        )}
+      </section>
     </div>
   );
 }

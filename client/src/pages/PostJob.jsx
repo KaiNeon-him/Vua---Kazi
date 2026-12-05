@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { jobs } from '../lib/api';
-import { MapPin } from 'lucide-react';
+import { MapPin, Briefcase, ArrowLeft, DollarSign, Clock, Building2 } from 'lucide-react';
 
 const jobTypes = ['full-time', 'part-time', 'contract', 'freelance', 'remote'];
 const experienceLevels = ['entry', 'mid', 'senior', 'executive'];
@@ -33,25 +33,37 @@ export default function PostJob() {
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-8">
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-900">Post a job</h1>
-        <p className="text-gray-500 text-sm">Reach job seekers across every income level.</p>
+      <Link to="/employer/dashboard" className="inline-flex items-center gap-1.5 text-sm text-brand-600 hover:text-brand-700 mb-6">
+        <ArrowLeft className="h-4 w-4" /> Back to dashboard
+      </Link>
+
+      <div className="mb-8">
+        <h1 className="text-3xl font-bold text-gray-900 mb-2">Post a job</h1>
+        <p className="text-gray-600">Reach job seekers across every income level.</p>
       </div>
-      {error && <div className="mb-4 p-3 rounded-xl bg-red-50 text-red-700 text-sm border border-red-200">{error}</div>}
-      <form onSubmit={handleSubmit} className="card space-y-5">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+      {error && <div className="mb-6 p-3 rounded-xl bg-red-50 text-red-700 text-sm border border-red-100">{error}</div>}
+
+      <form onSubmit={handleSubmit} className="card space-y-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="space-y-2">
             <label className="text-sm font-medium text-gray-700">Job title</label>
-            <input className="input" required value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
+            <div className="relative">
+              <Briefcase className="input-icon" />
+              <input className="input pl-10" required value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
+            </div>
           </div>
           <div className="space-y-2">
             <label className="text-sm font-medium text-gray-700">Company</label>
-            <input className="input" required value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} />
+            <div className="relative">
+              <Building2 className="input-icon" />
+              <input className="input pl-10" required value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} />
+            </div>
           </div>
           <div className="space-y-2">
             <label className="text-sm font-medium text-gray-700">Location</label>
             <div className="relative">
-              <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
+              <MapPin className="input-icon" />
               <input className="input pl-10" required value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} />
             </div>
           </div>
@@ -63,14 +75,20 @@ export default function PostJob() {
             </select>
           </div>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
           <div className="space-y-2">
             <label className="text-sm font-medium text-gray-700">Salary min</label>
-            <input className="input" type="number" value={form.salary_min} onChange={(e) => setForm({ ...form, salary_min: e.target.value })} />
+            <div className="relative">
+              <DollarSign className="input-icon" />
+              <input className="input pl-10" type="number" value={form.salary_min} onChange={(e) => setForm({ ...form, salary_min: e.target.value })} />
+            </div>
           </div>
           <div className="space-y-2">
             <label className="text-sm font-medium text-gray-700">Salary max</label>
-            <input className="input" type="number" value={form.salary_max} onChange={(e) => setForm({ ...form, salary_max: e.target.value })} />
+            <div className="relative">
+              <DollarSign className="input-icon" />
+              <input className="input pl-10" type="number" value={form.salary_max} onChange={(e) => setForm({ ...form, salary_max: e.target.value })} />
+            </div>
           </div>
           <div className="space-y-2">
             <label className="text-sm font-medium text-gray-700">Job type</label>
@@ -87,18 +105,20 @@ export default function PostJob() {
           </div>
         </div>
         <div className="space-y-2">
-          <label className="text-sm font-medium text-gray-700">Description</label>
-          <textarea className="input" rows={4} required value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })}></textarea>
+          <label className="text-sm font-medium text-gray-700">Job description</label>
+          <textarea className="input" rows={5} required value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })}></textarea>
         </div>
         <div className="space-y-2">
           <label className="text-sm font-medium text-gray-700">Requirements</label>
-          <textarea className="input" rows={3} required value={form.requirements} onChange={(e) => setForm({ ...form, requirements: e.target.value })}></textarea>
+          <textarea className="input" rows={4} required value={form.requirements} onChange={(e) => setForm({ ...form, requirements: e.target.value })}></textarea>
         </div>
         <div className="space-y-2">
           <label className="text-sm font-medium text-gray-700">Responsibilities</label>
-          <textarea className="input" rows={3} value={form.responsibilities} onChange={(e) => setForm({ ...form, responsibilities: e.target.value })}></textarea>
+          <textarea className="input" rows={4} value={form.responsibilities} onChange={(e) => setForm({ ...form, responsibilities: e.target.value })}></textarea>
         </div>
-        <button type="submit" className="btn-primary w-full" disabled={loading}>{loading ? 'Posting&hellip;' : 'Post Job'}</button>
+        <button type="submit" className="btn-primary w-full" disabled={loading}>
+          {loading ? <><Clock className="h-4 w-4 animate-spin mr-2" /> Posting&hellip;</> : 'Post Job'}
+        </button>
       </form>
     </div>
   );

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { Search, Briefcase, User, LogOut, Menu, X } from 'lucide-react';
+import { Briefcase, User, LogOut, Menu, X, ArrowRight } from 'lucide-react';
 
 export default function Navbar() {
   const { user, logout } = useAuth();
@@ -9,34 +9,36 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-gray-200 bg-white/90 backdrop-blur-md">
+    <nav className="sticky top-0 z-50 border-b border-gray-100 bg-white/80 backdrop-blur-md">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          <Link to="/" className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-600 text-white font-bold text-lg">VK</div>
+          <Link to="/" className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-emerald-600 text-white font-bold text-lg shadow-lg shadow-brand-500/30">
+              VK
+            </div>
             <span className="font-bold text-xl tracking-tight text-gray-900">Vua Kazi</span>
           </Link>
 
           <div className="hidden md:flex items-center gap-6">
-            <Link to="/" className="text-sm font-medium text-gray-600 hover:text-brand-600">Jobs</Link>
-            <Link to="/employer" className="text-sm font-medium text-gray-600 hover:text-brand-600">Post a Job</Link>
+            <Link to="/" className="text-sm font-medium text-gray-600 hover:text-brand-600 transition-colors">Jobs</Link>
+            <Link to="/employer" className="text-sm font-medium text-gray-600 hover:text-brand-600 transition-colors">Post a Job</Link>
             {user ? (
               <>
-                <Link to="/applications" className="text-sm font-medium text-gray-600 hover:text-brand-600">My Applications</Link>
-                {user.role === 'employer' && <Link to="/employer/dashboard" className="text-sm font-medium text-gray-600 hover:text-brand-600">Employer Dashboard</Link>}
-                {user.role === 'admin' && <Link to="/admin" className="text-sm font-medium text-gray-600 hover:text-brand-600">Admin</Link>}
-                <button onClick={logout} className="text-sm font-medium text-gray-600 hover:text-red-600">Sign out</button>
+                <Link to="/applications" className="text-sm font-medium text-gray-600 hover:text-brand-600 transition-colors">My Applications</Link>
+                {user.role === 'employer' && <Link to="/employer/dashboard" className="text-sm font-medium text-gray-600 hover:text-brand-600 transition-colors">Employer Dashboard</Link>}
+                {user.role === 'admin' && <Link to="/admin" className="text-sm font-medium text-gray-600 hover:text-brand-600 transition-colors">Admin</Link>}
+                <button onClick={logout} className="text-sm font-medium text-gray-600 hover:text-red-600 transition-colors">Sign out</button>
               </>
             ) : (
               <>
-                <Link to="/login" className="text-sm font-medium text-gray-600 hover:text-brand-600">Sign in</Link>
+                <Link to="/login" className="text-sm font-medium text-gray-600 hover:text-brand-600 transition-colors">Sign in</Link>
                 <Link to="/register" className="btn-primary">Join free</Link>
               </>
             )}
           </div>
 
           <button className="md:hidden" onClick={() => setOpen(!open)}>
-            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            {open ? <X className="h-6 w-6 text-gray-600" /> : <Menu className="h-6 w-6 text-gray-600" />}
           </button>
         </div>
 

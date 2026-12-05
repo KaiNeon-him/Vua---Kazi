@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { auth, users } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
-import { User, Mail, Phone, MapPin, Save } from 'lucide-react';
+import { User, Mail, Phone, MapPin, Save, ArrowLeft } from 'lucide-react';
 
 export default function Profile() {
   const { user, update, loading: authLoading } = useAuth();
@@ -32,62 +32,93 @@ export default function Profile() {
     }
   }
 
-  if (authLoading || !user) return <div className="max-w-2xl mx-auto py-20 text-center text-gray-500">Loading&hellip;</div>;
+  if (authLoading || !user) return (
+    <div className="max-w-2xl mx-auto py-20 text-center">
+      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gray-100 text-gray-400 mx-auto mb-4">
+        <User className="h-6 w-6" />
+      </div>
+      <h3 className="text-lg font-bold text-gray-900 mb-2">Loading profile&hellip;</h3>
+    </div>
+  );
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-8">
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold text-gray-900">Profile</h1>
-        <Link to="/" className="btn-ghost">Back to jobs</Link>
+      <div className="flex items-center justify-between mb-8">
+        <div>
+          <h1 className="text-3xl font-bold text-gray-900 mb-1">Profile</h1>
+          <p className="text-gray-600">Manage your account details</p>
+        </div>
+        <Link to="/" className="btn-ghost">
+          <ArrowLeft className="h-4 w-4 mr-1" /> Back to jobs
+        </Link>
       </div>
-      {message && <div className={`mb-4 p-3 rounded-xl text-sm ${message.includes('updated') ? 'bg-brand-50 text-brand-700 border border-brand-200' : 'bg-red-50 text-red-700 border border-red-200'}`}>{message}</div>}
+      {message && <div className={`mb-6 p-3 rounded-xl text-sm ${message.includes('updated') ? 'bg-brand-50 text-brand-700 border border-brand-100' : 'bg-red-50 text-red-700 border border-red-100'}`}>{message}</div>}
       <div className="card">
-        <h2 className="text-lg font-bold text-gray-900 mb-4">Account details</h2>
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <div className="flex items-center gap-3 mb-6">
+          <User className="h-5 w-5 text-brand-600" />
+          <h2 className="text-lg font-bold text-gray-900">Account details</h2>
+        </div>
+        <form onSubmit={handleSubmit} className="space-y-5">
           <div className="space-y-2">
             <label className="text-sm font-medium text-gray-700">Full name</label>
             <div className="relative">
-              <User className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
+              <User className="input-icon" />
               <input className="input pl-10" required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
             </div>
           </div>
           <div className="space-y-2">
-            <label className="text-sm font-medium text-gray-700">Email</label>
-            <input className="input" disabled value={user.email} />
+            <label className="text-sm font-medium text-gray-700">Email address</label>
+            <div className="relative">
+              <Mail className="input-icon" />
+              <input className="input pl-10" disabled value={user.email} />
+            </div>
           </div>
           <div className="space-y-2">
             <label className="text-sm font-medium text-gray-700">Phone</label>
             <div className="relative">
-              <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
+              <Phone className="input-icon" />
               <input className="input pl-10" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
             </div>
           </div>
           <div className="space-y-2">
             <label className="text-sm font-medium text-gray-700">Location</label>
             <div className="relative">
-              <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
+              <MapPin className="input-icon" />
               <input className="input pl-10" value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} />
             </div>
           </div>
           <div className="space-y-2">
             <label className="text-sm font-medium text-gray-700">Bio</label>
-            <textarea className="input" rows={3} value={form.bio} onChange={(e) => setForm({ ...form, bio: e.target.value })}></textarea>
+            <textarea className="input" rows={4} value={form.bio} onChange={(e) => setForm({ ...form, bio: e.target.value })}></textarea>
           </div>
-          <button type="submit" className="btn-primary" disabled={loading}>{loading ? 'Saving&hellip;' : <><Save className="h-4 w-4 mr-2" /> Save changes</>}</button>
+          <button type="submit" className="btn-primary w-full" disabled={loading}>
+            {loading ? <><Save className="h-4 w-4 animate-spin mr-2" /> Saving&hellip;</> : <><Save className="h-4 w-4 mr-2" /> Save changes</>}
+          </button>
         </form>
       </div>
 
       <div className="mt-8 card">
-        <h2 className="text-lg font-bold text-gray-900 mb-4">Resumes</h2>
+        <div className="flex items-center gap-3 mb-6">
+          <Save className="h-5 w-5 text-brand-600" />
+          <h2 className="text-lg font-bold text-gray-900">Resumes</h2>
+        </div>
         <div className="space-y-3">
           {resumes.length ? resumes.map(r => (
-            <div key={r.id} className="flex items-center justify-between p-3 rounded-lg border border-gray-200 bg-gray-50">
+            <div key={r.id} className="flex items-center justify-between p-3 rounded-xl border border-gray-100 bg-gray-50 group hover:border-gray-200">
               <div>
                 <div className="font-medium text-gray-900">{r.original_name || 'Resume'}</div>
                 <div className="text-xs text-gray-500">{new Date(r.created_at).toLocaleDateString()}</div>
               </div>
             </div>
-          )) : <div className="text-gray-500 text-sm">No resumes uploaded yet.</div>}
+          )) : (
+            <div className="p-8 rounded-2xl bg-gray-50 border border-gray-100 text-center">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gray-200 text-gray-400 mx-auto mb-3">
+                <Save className="h-6 w-6" />
+              </div>
+              <h3 className="text-lg font-bold text-gray-900 mb-1">No resumes yet</h3>
+              <p className="text-sm text-gray-500">Upload your resume to apply to jobs faster.</p>
+            </div>
+          )}
         </div>
       </div>
     </div>
