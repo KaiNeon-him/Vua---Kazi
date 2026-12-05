@@ -33,47 +33,47 @@ export default function ApplyJob() {
   }
 
   if (!job) return (
-    <div className="max-w-3xl mx-auto py-20 text-center">
-      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gray-100 text-gray-400 mx-auto mb-4">
-        <Briefcase className="h-6 w-6" />
+    <div className="max-w-3xl mx-auto py-24 text-center">
+      <div className="flex h-14 w-14 items-center justify-center rounded-full bg-secondary-100 text-secondary-400 mx-auto mb-6">
+        <Briefcase className="h-7 w-7" />
       </div>
-      <h3 className="text-lg font-bold text-gray-900 mb-2">Loading job&hellip;</h3>
+      <h3 className="text-xl font-bold text-secondary-900 mb-3">Loading job&hellip;</h3>
     </div>
   );
 
   return (
-    <div className="max-w-2xl mx-auto px-4 py-8">
-      <Link to={`/jobs/${id}`} className="inline-flex items-center gap-1.5 text-sm text-brand-600 hover:text-brand-700 mb-6">
+    <div className="max-w-2xl mx-auto px-4 py-12">
+      <Link to={`/jobs/${id}`} className="inline-flex items-center gap-1.5 text-sm text-accent-600 hover:text-accent-700 mb-8">
         <ArrowLeft className="h-4 w-4" /> Back to job
       </Link>
 
       <div className="card">
         <div className="flex items-center gap-3 mb-4">
-          <Briefcase className="h-5 w-5 text-brand-600" />
-          <h2 className="text-lg font-bold text-gray-900">Apply for this job</h2>
+          <Briefcase className="h-5 w-5 text-accent-600" />
+          <h2 className="text-xl font-bold text-secondary-900">Apply for this job</h2>
         </div>
-        <div className="flex items-center gap-3 text-sm text-gray-600 mb-6">
+        <div className="flex items-center gap-3 text-sm text-secondary-600 mb-8">
           <div className="flex items-center gap-1.5">
             <Building2 className="h-3.5 w-3.5" />
             <span>{job.company}</span>
           </div>
-          <span className="text-gray-300">·</span>
+          <span className="text-secondary-300">·</span>
           <div className="flex items-center gap-1.5">
             <MapPin className="h-3.5 w-3.5" />
             <span>{job.location}</span>
           </div>
         </div>
-        {message && <div className={`mb-4 p-3 rounded-xl text-sm ${message.includes('successfully') ? 'bg-brand-50 text-brand-700 border border-brand-200' : 'bg-red-50 text-red-700 border border-red-200'}`}>{message}</div>}
-        <form onSubmit={apply} className="space-y-4">
+        {message && <div className={`mb-6 p-4 rounded-xl text-sm ${message.includes('successfully') ? 'bg-accent-50 text-accent-700 border border-accent-100' : 'bg-red-50 text-red-700 border border-red-100'}`}>{message}</div>}
+        <form onSubmit={apply} className="space-y-5">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Cover letter</label>
-            <p className="text-xs text-gray-500 mb-2">Tell the employer why you&rsquo;re a great fit for this role.</p>
+            <label className="block text-sm font-medium text-secondary-700 mb-2">Cover letter</label>
+            <p className="text-xs text-secondary-500 mb-3">Tell the employer why you&rsquo;re a great fit for this role.</p>
             <textarea className="input" rows={6} value={coverLetter} onChange={(e) => setCoverLetter(e.target.value)} placeholder="I&rsquo;m excited about this role because&hellip;"></textarea>
           </div>
           <button type="submit" className="btn-primary w-full" disabled={submitting}>
             {submitting ? <><ArrowRight className="h-4 w-4 animate-spin mr-2" /> Submitting&hellip;</> : 'Submit Application'}
           </button>
-          <p className="text-xs text-gray-500">You can only apply once per job. Track your status in My Applications.</p>
+          <p className="text-xs text-secondary-500">You can only apply once per job. Track your status in My Applications.</p>
         </form>
       </div>
     </div>

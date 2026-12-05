@@ -64,25 +64,25 @@ export default function Jobs() {
 
   if (loading) return (
     <div className="container-wide section">
-      <div className="flex flex-col items-center justify-center py-20">
-        <div className="flex h-8 w-8 rounded-full border-2 border-accent-600 border-t-transparent animate-spin mb-4"></div>
-        <p className="text-secondary-500">Loading jobs&hellip;</p>
+      <div className="flex flex-col items-center justify-center py-24">
+        <div className="flex h-10 w-10 rounded-full border-2 border-accent-600 border-t-transparent animate-spin mb-6"></div>
+        <p className="text-secondary-500 text-lg">Loading jobs&hellip;</p>
       </div>
     </div>
   );
 
   return (
     <div className="container-wide">
-      <div className="flex items-center justify-between mb-8">
+      <div className="flex items-center justify-between mb-10">
         <div>
-          <h1 className="text-3xl font-bold text-secondary-900 mb-2">Find a job</h1>
-          <p className="text-secondary-600">{total.toLocaleString()} opportunities across every industry and income level.</p>
+          <h1 className="text-4xl font-bold text-secondary-900 mb-3">Find a job</h1>
+          <p className="text-secondary-600 text-lg">{total.toLocaleString()} opportunities across every industry and income level.</p>
         </div>
         <Link to="/" className="btn-ghost">Back to home</Link>
       </div>
 
-      <div className="card mb-8">
-        <form className="grid grid-cols-1 md:grid-cols-4 gap-4" onSubmit={(e) => { e.preventDefault(); loadJobs(); }}>
+      <div className="card mb-10">
+        <form className="grid grid-cols-1 md:grid-cols-4 gap-5" onSubmit={(e) => { e.preventDefault(); loadJobs(); }}>
           <div className="col-span-1 md:col-span-2 relative">
             <Search className="input-icon" />
             <input className="input pl-10" placeholder="Job title, skills, or company" value={params.q} onChange={(e) => setParam('q', e.target.value)} />
@@ -103,15 +103,15 @@ export default function Jobs() {
             <button className="btn-primary w-full">Search</button>
           </div>
         </form>
-        <div className="mt-4 flex flex-wrap gap-2 text-sm">
-          <button onClick={() => setParam('remote', params.remote ? '' : 'true')} className={`px-3 py-1.5 rounded-lg border ${params.remote ? 'bg-accent-600 border-accent-600 text-white' : 'border-secondary-200 text-secondary-600 hover:bg-secondary-50'}`}>Remote only</button>
-          <button onClick={() => setView(view === 'grid' ? 'list' : 'grid')} className="px-3 py-1.5 rounded-lg border border-secondary-200 text-secondary-600 hover:bg-secondary-50">{view === 'grid' ? <List className="h-4 w-4 mr-1" /> : <Grid className="h-4 w-4 mr-1" />}List view</button>
+        <div className="mt-6 flex flex-wrap gap-3 text-sm">
+          <button onClick={() => setParam('remote', params.remote ? '' : 'true')} className={`px-4 py-2 rounded-xl border ${params.remote ? 'bg-accent-600 border-accent-600 text-white' : 'border-secondary-200 text-secondary-600 hover:bg-secondary-50'}`}>Remote only</button>
+          <button onClick={() => setView(view === 'grid' ? 'list' : 'grid')} className="px-4 py-2 rounded-xl border border-secondary-200 text-secondary-600 hover:bg-secondary-50">{view === 'grid' ? <List className="h-5 w-5 mr-2" /> : <Grid className="h-5 w-5 mr-2" />}List view</button>
         </div>
       </div>
 
-      <div className="flex items-center justify-between mb-6">
-        <h2 className="text-xl font-bold text-secondary-900">{total.toLocaleString()} results</h2>
-        <div className="flex items-center gap-2">
+      <div className="flex items-center justify-between mb-8">
+        <h2 className="text-2xl font-bold text-secondary-900">{total.toLocaleString()} results</h2>
+        <div className="flex items-center gap-3">
           <span className="text-xs font-semibold text-secondary-400 uppercase tracking-wider">Sort by</span>
           <select className="input w-auto text-sm border-secondary-200 focus:ring-accent-600">
             <option>Newest first</option>
@@ -121,18 +121,18 @@ export default function Jobs() {
         </div>
       </div>
 
-      <div className={view === 'grid' ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6' : 'space-y-4'}>
+      <div className={view === 'grid' ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8' : 'space-y-5'}>
         {jobsList.map(job => (
           <JobCard key={job.id} job={job} />
         ))}
       </div>
 
       {jobsList.length === 0 && !loading && (
-        <div className="py-20 text-center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-secondary-100 text-secondary-400 mx-auto mb-4">
-            <Briefcase className="h-6 w-6" />
+        <div className="py-24 text-center">
+          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-secondary-100 text-secondary-400 mx-auto mb-6">
+            <Briefcase className="h-7 w-7" />
           </div>
-          <h3 className="text-lg font-bold text-secondary-900 mb-2">No jobs found</h3>
+          <h3 className="text-xl font-bold text-secondary-900 mb-3">No jobs found</h3>
           <p className="text-secondary-500 max-w-sm mx-auto">Try adjusting your filters or search terms to see more results.</p>
         </div>
       )}
