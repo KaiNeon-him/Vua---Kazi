@@ -3,6 +3,7 @@ import Navbar from './components/Navbar';
 import ProtectedRoute from './components/ProtectedRoute';
 import { AuthProvider } from './context/AuthContext';
 import Home from './pages/Home';
+import Jobs from './pages/Jobs';
 import JobDetail from './pages/JobDetail';
 import Login from './pages/Login';
 import Register from './pages/Register';
@@ -21,6 +22,7 @@ export default function App() {
         <main>
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/jobs" element={<Jobs />} />
             <Route path="/jobs/:id" element={<JobDetail />} />
             <Route path="/apply/:id" element={<ProtectedRoute roles={['job_seeker']}><ApplyJob /></ProtectedRoute>} />
             <Route path="/applications" element={<ProtectedRoute roles={['job_seeker']}><MyApplications /></ProtectedRoute>} />
@@ -33,12 +35,7 @@ export default function App() {
             <Route path="/admin" element={<ProtectedRoute roles={['admin']}><AdminDashboard /></ProtectedRoute>} />
           </Routes>
         </main>
-        <footer className="border-t border-gray-200 bg-white mt-auto">
-          <div className="max-w-7xl mx-auto px-4 py-8 text-center text-gray-500 text-sm">
-            Vua Kazi &middot; Job search and applications &middot; MIT License
-          </div>
-        </footer>
-      </div>
-    </AuthProvider>
+        </div>
+      </AuthProvider>
   );
 }
