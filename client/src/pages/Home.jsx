@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { jobs } from '../lib/api';
 import JobCard from '../components/JobCard';
-import { Search, Filter, Grid, List } from 'lucide-react';
+import { Search, MapPin as MapPinIcon, Grid, List } from 'lucide-react';
 
 export default function Home() {
   const [searchParams, setSearchParams] = useSearchParams();
