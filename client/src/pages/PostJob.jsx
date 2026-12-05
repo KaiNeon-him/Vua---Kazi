@@ -1,0 +1,105 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { jobs } from '../lib/api';
+import { MapPin } from 'lucide-react';
+
+const jobTypes = ['full-time', 'part-time', 'contract', 'freelance', 'remote'];
+const experienceLevels = ['entry', 'mid', 'senior', 'executive'];
+const categories = ['Engineering', 'Design', 'Product', 'Marketing', 'Sales', 'Administration', 'Healthcare', 'Education', 'Finance', 'Other'];
+
+export default function PostJob() {
+  const [form, setForm] = useState({
+    title: '', company: '', location: '', salary_min: '', salary_max: '', salary_type: 'yearly',
+    description: '', requirements: '', responsibilities: '', category: '', job_type: 'full-time', experience_level: ''
+  });
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setError('');
+    setLoading(true);
+    try {
+      const token = localStorage.getItem('vk_token');
+      await jobs.create(token, form);
+      navigate('/employer/dashboard');
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <div className="max-w-2xl mx-auto px-4 py-8">
+      <div className="mb-6">
+        <h1 className="text-2xl font-bold text-gray-900">Post a job</h1>
+        <p className="text-gray-500 text-sm">Reach job seekers across every income level.</p>
+      </div>
+      {error && <div className="mb-4 p-3 rounded-xl bg-red-50 text-red-700 text-sm border border-red-200">{error}</div>}
+      <form onSubmit={handleSubmit} className="card space-y-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="space-y-2">
+            <label className="text-sm font-medium text-gray-700">Job title</label>
+            <input className="input" required value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
+          </div>
+          <div className="space-y-2">
+            <label className="text-sm font-medium text-gray-700">Company</label>
+            <input className="input" required value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} />
+          </div>
+          <div className="space-y-2">
+            <label className="text-sm font-medium text-gray-700">Location</label>
+            <div className="relative">
+              <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
+              <input className="input pl-10" required value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} />
+            </div>
+          </div>
+          <div className="space-y-2">
+            <label className="text-sm font-medium text-gray-700">Category</label>
+            <select className="input" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>
+              <option value="">Select category</option>
+              {categories.map(c => <option key={c} value={c}>{c}</option>)}
+            </select>
+          </div>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div className="space-y-2">
+            <label className="text-sm font-medium text-gray-700">Salary min</label>
+            <input className="input" type="number" value={form.salary_min} onChange={(e) => setForm({ ...form, salary_min: e.target.value })} />
+          </div>
+          <div className="space-y-2">
+            <label className="text-sm font-medium text-gray-700">Salary max</label>
+            <input className="input" type="number" value={form.salary_max} onChange={(e) => setForm({ ...form, salary_max: e.target.value })} />
+          </div>
+          <div className="space-y-2">
+            <label className="text-sm font-medium text-gray-700">Job type</label>
+            <select className="input" value={form.job_type} onChange={(e) => setForm({ ...form, job_type: e.target.value })}>
+              {jobTypes.map(t => <option key={t} value={t}>{t}</option>)}
+            </select>
+          </div>
+          <div className="space-y-2">
+            <label className="text-sm font-medium text-gray-700">Experience level</label>
+            <select className="input" value={form.experience_level} onChange={(e) => setForm({ ...form, experience_level: e.target.value })}>
+              <option value="">Select level</option>
+              {experienceLevels.map(l => <option key={l} value={l}>{l}</option>)}
+            </select>
+          </div>
+        </div>
+        <div className="space-y-2">
+          <label className="text-sm font-medium text-gray-700">Description</label>
+          <textarea className="input" rows={4} required value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })}></textarea>
+        </div>
+        <div className="space-y-2">
+          <label className="text-sm font-medium text-gray-700">Requirements</label>
+          <textarea className="input" rows={3} required value={form.requirements} onChange={(e) => setForm({ ...form, requirements: e.target.value })}></textarea>
+        </div>
+        <div className="space-y-2">
+          <label className="text-sm font-medium text-gray-700">Responsibilities</label>
+          <textarea className="input" rows={3} value={form.responsibilities} onChange={(e) => setForm({ ...form, responsibilities: e.target.value })}></textarea>
+        </div>
+        <button type="submit" className="btn-primary w-full" disabled={loading}>{loading ? 'Posting&hellip;' : 'Post Job'}</button>
+      </form>
+    </div>
+  );
+}
