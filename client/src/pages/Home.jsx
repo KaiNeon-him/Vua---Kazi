@@ -43,15 +43,15 @@ export default function Home() {
     <div className="container-wide">
       {/* Hero */}
       <section className="relative pt-24 md:pt-36 pb-20 md:pb-28 overflow-hidden">
-        <div className="absolute inset-0 bg-secondary-100/40 -z-10" />
+        <div className="absolute inset-0 bg-secondary-800/40 -z-10" />
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary-100 text-secondary-700 text-sm font-semibold mb-10 border border-secondary-100">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary-800 text-secondary-700 text-sm font-semibold mb-10 border border-secondary-700">
             <Building2 className="h-4 w-4" /> 10,000+ jobs available
           </div>
-          <h1 className="text-5xl md:text-7xl font-bold text-secondary-900 mb-8 tracking-tight text-balance leading-tight">
-            Find work that <span className="text-secondary-600">pays what you&rsquo;re worth</span>
+          <h1 className="text-5xl md:text-7xl font-bold text-secondary-50 mb-8 tracking-tight text-balance leading-tight">
+            Find work that <span className="text-secondary-400">pays what you&rsquo;re worth</span>
           </h1>
-          <p className="text-xl text-secondary-600 mb-12 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-xl text-secondary-400 mb-12 max-w-2xl mx-auto leading-relaxed">
             From entry-level to executive, across every industry and income level. Search, apply, and get hired &mdash; all in one place.
           </p>
 
@@ -59,11 +59,11 @@ export default function Home() {
           <div className="card-dark max-w-xl mx-auto px-10 py-10 shadow-2xl">
             <form onSubmit={(e) => { e.preventDefault(); }} className="grid grid-cols-1 md:grid-cols-4 gap-4">
               <div className="relative">
-                <MapPin className="input-icon text-secondary-600" />
+                <MapPin className="input-icon text-secondary-400" />
                 <input className="input pl-10 text-white placeholder-secondary-400" placeholder="Job title, skills, or company" />
               </div>
               <div className="relative">
-                <Building2 className="input-icon text-secondary-600" />
+                <Building2 className="input-icon text-secondary-400" />
                 <input className="input pl-10 text-white placeholder-secondary-400" placeholder="Location or remote" />
               </div>
               <div className="flex items-end">
@@ -88,13 +88,13 @@ export default function Home() {
       </section>
 
       {/* Stats bar */}
-      <section className="border-y border-secondary-200 bg-white">
+      <section className="border-y border-secondary-700 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-10 text-center">
             {stats.map((s) => (
               <div key={s.label} className="flex flex-col items-center gap-3">
-                <span className="text-4xl font-bold text-secondary-900">{s.value}</span>
-                <span className="text-sm text-secondary-500 uppercase tracking-wider">{s.label}</span>
+                <span className="text-4xl font-bold text-secondary-50">{s.value}</span>
+                <span className="text-sm text-secondary-400 uppercase tracking-wider">{s.label}</span>
               </div>
             ))}
           </div>
@@ -105,18 +105,18 @@ export default function Home() {
       <section className="section bg-dominant-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-secondary-900 mb-6">How it works</h2>
-            <p className="text-lg text-secondary-600">Three simple steps to your next role.</p>
+            <h2 className="text-4xl font-bold text-secondary-50 mb-6">How it works</h2>
+            <p className="text-lg text-secondary-400">Three simple steps to your next role.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
             {steps.map((step) => (
               <div key={step.num} className="text-center">
-                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-secondary-100 text-secondary-600 font-bold text-xl mb-6 mx-auto shadow-sm shadow-secondary-800/20">
+                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-secondary-800 text-secondary-400 font-bold text-xl mb-6 mx-auto shadow-sm shadow-secondary-800/20">
                   {step.num}
                 </div>
-                <step.icon className="h-7 w-7 text-secondary-600 mx-auto mb-4" />
-                <h3 className="text-xl font-bold text-secondary-900 mb-3">{step.title}</h3>
-                <p className="text-secondary-600 text-sm leading-relaxed">{step.desc}</p>
+                <step.icon className="h-7 w-7 text-secondary-400 mx-auto mb-4" />
+                <h3 className="text-xl font-bold text-secondary-50 mb-3">{step.title}</h3>
+                <p className="text-secondary-400 text-sm leading-relaxed">{step.desc}</p>
               </div>
             ))}
           </div>
@@ -128,10 +128,10 @@ export default function Home() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between mb-14">
             <div>
-              <h2 className="text-4xl font-bold text-secondary-900 mb-4">Browse by category</h2>
-              <p className="text-secondary-600">Jobs from entry-level to executive, across every industry.</p>
+              <h2 className="text-4xl font-bold text-secondary-50 mb-4">Browse by category</h2>
+              <p className="text-secondary-400">Jobs from entry-level to executive, across every industry.</p>
             </div>
-            <Link to="/jobs" className="text-sm font-medium text-secondary-600 hover:text-secondary-800 flex items-center gap-1">
+            <Link to="/jobs" className="text-sm font-medium text-secondary-400 hover:text-secondary-400 flex items-center gap-1">
               View all jobs <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -140,13 +140,13 @@ export default function Home() {
               <Link
                 key={cat.name}
                 to="/jobs"
-                className={`group card p-6 hover:border-secondary-200 transition-all hover:shadow-lg`}
+                className={`group card p-6 hover:border-secondary-700 transition-all hover:shadow-lg`}
               >
                 <div className={`flex h-14 w-14 items-center justify-center rounded-2xl ${cat.color} mb-5 group-hover:scale-105 transition-transform duration-200`}>
                   <cat.icon className="h-7 w-7" />
                 </div>
-                <h3 className="font-bold text-secondary-900">{cat.name}</h3>
-                <p className="text-sm text-secondary-500">{cat.jobs} openings</p>
+                <h3 className="font-bold text-secondary-50">{cat.name}</h3>
+                <p className="text-sm text-secondary-400">{cat.jobs} openings</p>
               </Link>
             ))}
           </div>
@@ -161,19 +161,19 @@ export default function Home() {
               <h2 className="text-3xl font-bold text-white mb-8">For job seekers</h2>
               <ul className="space-y-5 text-secondary-300">
                 <li className="flex items-center gap-4">
-                  <CheckCircle2 className="h-6 w-6 text-secondary-500" />
+                  <CheckCircle2 className="h-6 w-6 text-secondary-400" />
                   <span className="text-lg">Search 10,000+ jobs across every income level</span>
                 </li>
                 <li className="flex items-center gap-4">
-                  <CheckCircle2 className="h-6 w-6 text-secondary-500" />
+                  <CheckCircle2 className="h-6 w-6 text-secondary-400" />
                   <span className="text-lg">One-click apply with your profile and cover letter</span>
                 </li>
                 <li className="flex items-center gap-4">
-                  <CheckCircle2 className="h-6 w-6 text-secondary-500" />
+                  <CheckCircle2 className="h-6 w-6 text-secondary-400" />
                   <span className="text-lg">Track every application from applied to hired</span>
                 </li>
                 <li className="flex items-center gap-4">
-                  <CheckCircle2 className="h-6 w-6 text-secondary-500" />
+                  <CheckCircle2 className="h-6 w-6 text-secondary-400" />
                   <span className="text-lg">Free to use &mdash; no subscriptions, no hidden fees</span>
                 </li>
               </ul>
@@ -183,19 +183,19 @@ export default function Home() {
               <h2 className="text-3xl font-bold text-white mb-8">For employers</h2>
               <ul className="space-y-5 text-secondary-300">
                 <li className="flex items-center gap-4">
-                  <CheckCircle2 className="h-6 w-6 text-secondary-500" />
+                  <CheckCircle2 className="h-6 w-6 text-secondary-400" />
                   <span className="text-lg">Post jobs in minutes &mdash; no credit card required</span>
                 </li>
                 <li className="flex items-center gap-4">
-                  <CheckCircle2 className="h-6 w-6 text-secondary-500" />
+                  <CheckCircle2 className="h-6 w-6 text-secondary-400" />
                   <span className="text-lg">Manage applications and update status in one dashboard</span>
                 </li>
                 <li className="flex items-center gap-4">
-                  <CheckCircle2 className="h-6 w-6 text-secondary-500" />
+                  <CheckCircle2 className="h-6 w-6 text-secondary-400" />
                   <span className="text-lg">Reach candidates from entry-level to executive</span>
                 </li>
                 <li className="flex items-center gap-4">
-                  <CheckCircle2 className="h-6 w-6 text-secondary-500" />
+                  <CheckCircle2 className="h-6 w-6 text-secondary-400" />
                   <span className="text-lg">Verified employer badge to build candidate trust</span>
                 </li>
               </ul>
@@ -209,8 +209,8 @@ export default function Home() {
       <section className="section">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="card p-12 md:p-20 text-center">
-            <h2 className="text-4xl font-bold text-secondary-900 mb-6">Ready to find your next role?</h2>
-            <p className="text-lg text-secondary-600 mb-10">Join thousands of job seekers and employers already on Vua Kazi.</p>
+            <h2 className="text-4xl font-bold text-secondary-50 mb-6">Ready to find your next role?</h2>
+            <p className="text-lg text-secondary-400 mb-10">Join thousands of job seekers and employers already on Vua Kazi.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link to="/register?role=job_seeker" className="btn-primary px-10 py-4 text-base">Join as job seeker</Link>
               <Link to="/employer" className="btn-outline px-10 py-4 text-base">Post a job</Link>
@@ -220,20 +220,20 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-secondary-200 bg-white mt-auto">
+      <footer className="border-t border-secondary-700 bg-white mt-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
           <div className="flex flex-col md:flex-row justify-between items-center gap-8">
             <div className="flex items-center gap-4">
               <img src="/logo.svg" className="h-10 w-10" alt="Vua Kazi logo" />
-              <span className="font-bold text-xl tracking-tight text-secondary-900">Vua Kazi</span>
+              <span className="font-bold text-xl tracking-tight text-secondary-50">Vua Kazi</span>
             </div>
-            <p className="text-secondary-500 text-sm">
+            <p className="text-secondary-400 text-sm">
               Vua Kazi &middot; Job search and applications &middot; MIT License
             </p>
             <div className="flex gap-8 text-sm">
-              <Link to="/" className="text-secondary-500 hover:text-secondary-700 transition-colors">Terms of Service</Link>
-              <Link to="/" className="text-secondary-500 hover:text-secondary-700 transition-colors">EULA</Link>
-              <Link to="/" className="text-secondary-500 hover:text-secondary-700 transition-colors">Cookies &amp; Data</Link>
+              <Link to="/" className="text-secondary-400 hover:text-secondary-700 transition-colors">Terms of Service</Link>
+              <Link to="/" className="text-secondary-400 hover:text-secondary-700 transition-colors">EULA</Link>
+              <Link to="/" className="text-secondary-400 hover:text-secondary-700 transition-colors">Cookies &amp; Data</Link>
             </div>
           </div>
         </div>

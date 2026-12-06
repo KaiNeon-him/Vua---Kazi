@@ -33,13 +33,13 @@ export default function PostJob() {
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-12">
-      <Link to="/employer/dashboard" className="inline-flex items-center gap-1.5 text-sm text-secondary-600 hover:text-secondary-800 mb-8">
+      <Link to="/employer/dashboard" className="inline-flex items-center gap-1.5 text-sm text-secondary-400 hover:text-secondary-400 mb-8">
         <ArrowLeft className="h-4 w-4" /> Back to dashboard
       </Link>
 
       <div className="mb-10">
-        <h1 className="text-4xl font-bold text-secondary-900 mb-3">Post a job</h1>
-        <p className="text-secondary-600 text-lg">Reach job seekers across every income level.</p>
+        <h1 className="text-4xl font-bold text-secondary-50 mb-3">Post a job</h1>
+        <p className="text-secondary-400 text-lg">Reach job seekers across every income level.</p>
       </div>
 
       {error && <div className="mb-8 p-4 rounded-xl bg-red-50 text-red-700 text-sm border border-red-100">{error}</div>}

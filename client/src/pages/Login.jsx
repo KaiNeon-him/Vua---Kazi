@@ -34,8 +34,8 @@ export default function Login() {
           <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-secondary-800 to-secondary-900 text-white font-bold text-2xl mx-auto mb-5 shadow-lg shadow-secondary-800/20">
             VK
           </div>
-          <h2 className="text-3xl font-bold text-secondary-900 mb-2">Welcome back</h2>
-          <p className="text-secondary-600">Sign in to your Vua Kazi account</p>
+          <h2 className="text-3xl font-bold text-secondary-50 mb-2">Welcome back</h2>
+          <p className="text-secondary-400">Sign in to your Vua Kazi account</p>
         </div>
         {error && <div className="mb-8 p-4 rounded-xl bg-red-50 text-red-700 text-sm border border-red-100">{error}</div>}
         <form onSubmit={handleSubmit} className="space-y-6">
@@ -57,11 +57,11 @@ export default function Login() {
             {loading ? <><ArrowRight className="h-4 w-4 animate-spin mr-2" /> Signing in&hellip;</> : 'Sign in'}
           </button>
         </form>
-        <p className="mt-10 text-center text-sm text-secondary-600">
+        <p className="mt-10 text-center text-sm text-secondary-400">
           Don't have an account?{' '}
-          <Link to="/register" className="text-secondary-600 font-medium hover:underline">Create one</Link>
+          <Link to="/register" className="text-secondary-400 font-medium hover:underline">Create one</Link>
         </p>
-        <div className="mt-8 pt-8 border-t border-secondary-200 text-center text-xs text-secondary-400">
+        <div className="mt-8 pt-8 border-t border-secondary-700 text-center text-xs text-secondary-400">
           Demo: seeker@vua-kazi.dev / employer@vua-kazi.dev / admin@vua-kazi.dev (password: password123)
         </div>
       </div>

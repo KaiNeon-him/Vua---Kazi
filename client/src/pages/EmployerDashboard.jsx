@@ -25,8 +25,8 @@ export default function EmployerDashboard() {
     <div className="max-w-5xl mx-auto px-4 py-12">
       <div className="flex items-center justify-between mb-10">
         <div>
-          <h1 className="text-4xl font-bold text-secondary-900 mb-2">Employer Dashboard</h1>
-          <p className="text-secondary-600">Manage your job postings and applications</p>
+          <h1 className="text-4xl font-bold text-secondary-50 mb-2">Employer Dashboard</h1>
+          <p className="text-secondary-400">Manage your job postings and applications</p>
         </div>
         <Link to="/employer" className="btn-primary">
           <ArrowRight className="h-4 w-4 mr-2" /> Post a Job
@@ -34,57 +34,57 @@ export default function EmployerDashboard() {
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-5 mb-10">
-        <div className="p-6 rounded-2xl bg-white border border-secondary-200 shadow-sm">
+        <div className="p-6 rounded-2xl bg-white border border-secondary-700 shadow-sm">
           <div className="flex items-center justify-between mb-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-secondary-100 text-secondary-600">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-secondary-800 text-secondary-400">
               <Briefcase className="h-5 w-5" />
             </div>
             <span className="text-xs font-semibold text-secondary-400 uppercase tracking-wider">Active jobs</span>
           </div>
-          <div className="text-3xl font-bold text-secondary-900 mt-2">{myJobs.filter(j => j.status === 'active').length}</div>
+          <div className="text-3xl font-bold text-secondary-50 mt-2">{myJobs.filter(j => j.status === 'active').length}</div>
         </div>
-        <div className="p-6 rounded-2xl bg-white border border-secondary-200 shadow-sm">
+        <div className="p-6 rounded-2xl bg-white border border-secondary-700 shadow-sm">
           <div className="flex items-center justify-between mb-2">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
               <DollarSign className="h-5 w-5" />
             </div>
             <span className="text-xs font-semibold text-secondary-400 uppercase tracking-wider">Applications</span>
           </div>
-          <div className="text-3xl font-bold text-secondary-900 mt-2">{stats.total}</div>
+          <div className="text-3xl font-bold text-secondary-50 mt-2">{stats.total}</div>
         </div>
         {Object.entries(stats.byStatus).map(([status, count]) => (
-          <div key={status} className="p-6 rounded-2xl bg-white border border-secondary-200 shadow-sm">
+          <div key={status} className="p-6 rounded-2xl bg-white border border-secondary-700 shadow-sm">
             <div className="flex items-center justify-between mb-2">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-secondary-50 text-secondary-600">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-secondary-900 text-secondary-400">
                 <Clock className="h-5 w-5" />
               </div>
               <span className="text-xs font-semibold text-secondary-400 uppercase tracking-wider">{status}</span>
             </div>
-            <div className="text-3xl font-bold text-secondary-900 mt-2">{count}</div>
+            <div className="text-3xl font-bold text-secondary-50 mt-2">{count}</div>
           </div>
         ))}
       </div>
 
       <div className="mb-10">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-2xl font-bold text-secondary-900">Your jobs</h2>
+          <h2 className="text-2xl font-bold text-secondary-50">Your jobs</h2>
         </div>
         <div className="space-y-4">
           {myJobs.length ? myJobs.map(j => (
             <div key={j.id} className="card flex items-center justify-between group">
               <div>
-                <div className="font-bold text-secondary-900">{j.title}</div>
-                <div className="text-sm text-secondary-500">{j.company} &middot; {j.location}</div>
+                <div className="font-bold text-secondary-50">{j.title}</div>
+                <div className="text-sm text-secondary-400">{j.company} &middot; {j.location}</div>
               </div>
-              <span className={`badge border ${j.status === 'active' ? 'badge-accent' : 'bg-secondary-50 text-secondary-700 border-secondary-100'}`}>{j.status}</span>
+              <span className={`badge border ${j.status === 'active' ? 'badge-accent' : 'bg-secondary-900 text-secondary-700 border-secondary-700'}`}>{j.status}</span>
             </div>
           )) : (
-            <div className="p-10 rounded-2xl bg-secondary-50 border border-secondary-100 text-center">
-              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-secondary-200 text-secondary-400 mx-auto mb-4">
+            <div className="p-10 rounded-2xl bg-secondary-900 border border-secondary-700 text-center">
+              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-secondary-800 text-secondary-400 mx-auto mb-4">
                 <Briefcase className="h-7 w-7" />
               </div>
-              <h3 className="text-lg font-bold text-secondary-900 mb-2">No jobs posted yet</h3>
-              <p className="text-sm text-secondary-500">Post your first job to start receiving applications.</p>
+              <h3 className="text-lg font-bold text-secondary-50 mb-2">No jobs posted yet</h3>
+              <p className="text-sm text-secondary-400">Post your first job to start receiving applications.</p>
               <Link to="/employer" className="mt-6 inline-block btn-primary">Post a Job</Link>
             </div>
           )}
@@ -93,15 +93,15 @@ export default function EmployerDashboard() {
 
       <div>
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-2xl font-bold text-secondary-900">Recent applications</h2>
+          <h2 className="text-2xl font-bold text-secondary-50">Recent applications</h2>
         </div>
         {loading ? (
-          <div className="text-center py-12 text-secondary-500">Loading&hellip;</div>
+          <div className="text-center py-12 text-secondary-400">Loading&hellip;</div>
         ) : apps.length ? (
           <div className="space-y-4">{apps.map(app => <ApplicationCard key={app.id} application={app} />)}</div>
         ) : (
-          <div className="p-10 rounded-2xl bg-secondary-50 border border-secondary-100 text-center">
-            <p className="text-sm text-secondary-500">No applications yet.</p>
+          <div className="p-10 rounded-2xl bg-secondary-900 border border-secondary-700 text-center">
+            <p className="text-sm text-secondary-400">No applications yet.</p>
           </div>
         )}
       </div>

@@ -33,8 +33,8 @@ export default function Register() {
           <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-secondary-800 to-secondary-900 text-white font-bold text-2xl mx-auto mb-5 shadow-lg shadow-secondary-800/20">
             VK
           </div>
-          <h2 className="text-3xl font-bold text-secondary-900 mb-2">Create account</h2>
-          <p className="text-secondary-600">Join Vua Kazi to find and apply for jobs</p>
+          <h2 className="text-3xl font-bold text-secondary-50 mb-2">Create account</h2>
+          <p className="text-secondary-400">Join Vua Kazi to find and apply for jobs</p>
         </div>
         {error && <div className="mb-8 p-4 rounded-xl bg-red-50 text-red-700 text-sm border border-red-100">{error}</div>}
         <form onSubmit={handleSubmit} className="space-y-6">
@@ -70,9 +70,9 @@ export default function Register() {
             {loading ? <><ArrowRight className="h-4 w-4 animate-spin mr-2" /> Creating account&hellip;</> : 'Create account'}
           </button>
         </form>
-        <p className="mt-10 text-center text-sm text-secondary-600">
+        <p className="mt-10 text-center text-sm text-secondary-400">
           Already have an account?{' '}
-          <Link to="/login" className="text-secondary-600 font-medium hover:underline">Sign in</Link>
+          <Link to="/login" className="text-secondary-400 font-medium hover:underline">Sign in</Link>
         </p>
       </div>
     </div>
