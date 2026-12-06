@@ -3,7 +3,16 @@
 @tailwind utilities;
 
 @layer base {
-  body { @apply bg-dominant-50 text-secondary-900 antialiased; font-family: 'Inter', system-ui, sans-serif; }
+  body {
+    @apply bg-dominant-50 text-secondary-900 antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    background:
+      radial-gradient(circle at 0% 0%, rgba(30, 41, 59, 0.04), transparent 40%),
+      radial-gradient(circle at 100% 100%, rgba(15, 23, 42, 0.03), transparent 40%),
+      radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.02), transparent 30%),
+      linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+    background-attachment: fixed;
+  }
   h1, h2, h3, h4 { @apply font-bold text-secondary-900 tracking-tight; }
   a { @apply text-secondary-600 hover:text-secondary-700 transition-colors; }
   .text-balance { text-wrap: balance; }
