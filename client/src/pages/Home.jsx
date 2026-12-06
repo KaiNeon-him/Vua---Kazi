@@ -23,12 +23,12 @@ const steps = [
 ];
 
 const categories = [
-  { name: 'Engineering', jobs: '1,240+', icon: Zap, color: 'bg-blue-50 text-blue-700 border-blue-100' },
-  { name: 'Design', jobs: '890+', icon: Building2, color: 'bg-purple-50 text-purple-700 border-purple-100' },
-  { name: 'Product', jobs: '650+', icon: Users, color: 'bg-indigo-50 text-indigo-700 border-indigo-100' },
-  { name: 'Marketing', jobs: '540+', icon: DollarSign, color: 'bg-pink-50 text-pink-700 border-pink-100' },
-  { name: 'Sales', jobs: '430+', icon: Mail, color: 'bg-orange-50 text-orange-700 border-orange-100' },
-  { name: 'Administration', jobs: '380+', icon: Clock, color: 'bg-teal-50 text-teal-700 border-teal-100' },
+  { name: 'Engineering', jobs: '1,240+', icon: Zap, color: 'bg-blue-900/20 text-blue-400 border-blue-500/30' },
+  { name: 'Design', jobs: '890+', icon: Building2, color: 'bg-purple-900/20 text-purple-400 border-purple-500/30' },
+  { name: 'Product', jobs: '650+', icon: Users, color: 'bg-indigo-900/20 text-indigo-400 border-indigo-500/30' },
+  { name: 'Marketing', jobs: '540+', icon: DollarSign, color: 'bg-pink-900/20 text-pink-400 border-pink-500/30' },
+  { name: 'Sales', jobs: '430+', icon: Mail, color: 'bg-orange-900/20 text-orange-400 border-orange-500/30' },
+  { name: 'Administration', jobs: '380+', icon: Clock, color: 'bg-teal-900/20 text-teal-400 border-teal-500/30' },
 ];
 
 const stats = [
@@ -45,7 +45,7 @@ export default function Home() {
       <section className="relative pt-24 md:pt-36 pb-20 md:pb-28 overflow-hidden">
         <div className="absolute inset-0 bg-secondary-800/40 -z-10" />
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary-800 text-secondary-700 text-sm font-semibold mb-10 border border-secondary-700">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent-600/20 text-accent-400 text-sm font-semibold mb-10 border border-accent-600/30">
             <Building2 className="h-4 w-4" /> 10,000+ jobs available
           </div>
           <h1 className="text-5xl md:text-7xl font-bold text-secondary-50 mb-8 tracking-tight text-balance leading-tight">
@@ -88,12 +88,12 @@ export default function Home() {
       </section>
 
       {/* Stats bar */}
-      <section className="border-y border-secondary-700 bg-white">
+      <section className="border-y border-secondary-700/30 bg-secondary-900/40 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-10 text-center">
             {stats.map((s) => (
               <div key={s.label} className="flex flex-col items-center gap-3">
-                <span className="text-4xl font-bold text-secondary-50">{s.value}</span>
+                <span className="text-4xl font-bold text-accent-400">{s.value}</span>
                 <span className="text-sm text-secondary-400 uppercase tracking-wider">{s.label}</span>
               </div>
             ))}
@@ -102,7 +102,7 @@ export default function Home() {
       </section>
 
       {/* How it works */}
-      <section className="section bg-dominant-50">
+      <section className="section bg-secondary-900/30">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-secondary-50 mb-6">How it works</h2>
@@ -131,7 +131,7 @@ export default function Home() {
               <h2 className="text-4xl font-bold text-secondary-50 mb-4">Browse by category</h2>
               <p className="text-secondary-400">Jobs from entry-level to executive, across every industry.</p>
             </div>
-            <Link to="/jobs" className="text-sm font-medium text-secondary-400 hover:text-secondary-400 flex items-center gap-1">
+            <Link to="/jobs" className="text-sm font-medium text-secondary-400 hover:text-accent-400 flex items-center gap-1">
               View all jobs <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -140,7 +140,7 @@ export default function Home() {
               <Link
                 key={cat.name}
                 to="/jobs"
-                className={`group card p-6 hover:border-secondary-700 transition-all hover:shadow-lg`}
+                className={`group card p-6 hover:border-accent-600/50 transition-all hover:shadow-lg`}
               >
                 <div className={`flex h-14 w-14 items-center justify-center rounded-2xl ${cat.color} mb-5 group-hover:scale-105 transition-transform duration-200`}>
                   <cat.icon className="h-7 w-7" />
@@ -220,7 +220,7 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-secondary-700 bg-white mt-auto">
+      <footer className="border-t border-secondary-700 bg-secondary-900/80 backdrop-blur-md mt-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
           <div className="flex flex-col md:flex-row justify-between items-center gap-8">
             <div className="flex items-center gap-4">
@@ -231,9 +231,9 @@ export default function Home() {
               Vua Kazi &middot; Job search and applications &middot; MIT License
             </p>
             <div className="flex gap-8 text-sm">
-              <Link to="/" className="text-secondary-400 hover:text-secondary-700 transition-colors">Terms of Service</Link>
-              <Link to="/" className="text-secondary-400 hover:text-secondary-700 transition-colors">EULA</Link>
-              <Link to="/" className="text-secondary-400 hover:text-secondary-700 transition-colors">Cookies &amp; Data</Link>
+              <Link to="/" className="text-secondary-400 hover:text-accent-400 transition-colors">Terms of Service</Link>
+              <Link to="/" className="text-secondary-400 hover:text-accent-400 transition-colors">EULA</Link>
+              <Link to="/" className="text-secondary-400 hover:text-accent-400 transition-colors">Cookies &amp; Data</Link>
             </div>
           </div>
         </div>
