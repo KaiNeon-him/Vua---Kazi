@@ -3,7 +3,7 @@ import { Briefcase, MapPin, DollarSign, Clock, Building2, CheckCircle2 } from 'l
 
 export default function JobCard({ job }) {
   return (
-    <article className="card group border-secondary-100 hover:border-accent-200/50 hover:-translate-y-1 transition-all duration-200">
+    <article className="card group border-secondary-100 hover:border-secondary-200/50 hover:-translate-y-1 transition-all duration-200">
       <div className="flex flex-col lg:flex-row gap-0">
         <div className="flex-shrink-0 h-20 w-20 rounded-2xl bg-secondary-50 flex items-center justify-center text-secondary-400 border border-secondary-100">
           <Building2 className="h-8 w-8" />
@@ -11,14 +11,14 @@ export default function JobCard({ job }) {
         <div className="flex-1 p-6 min-w-0">
           <div className="flex items-center gap-2 mb-2">
             {job.company?.verified && (
-              <span className="flex items-center gap-1 text-xs text-accent-600 bg-accent-50 rounded-full px-2 py-0.5 border border-accent-100">
+              <span className="flex items-center gap-1 text-xs text-secondary-600 bg-secondary-100 rounded-full px-2 py-0.5 border border-secondary-100">
                 <CheckCircle2 className="h-2.5 w-2.5" /> Verified
               </span>
             )}
             <span className={`badge ${job.job_type === 'remote' ? 'badge-accent' : 'badge-secondary'}`}>{job.job_type}</span>
           </div>
           <Link to={`/jobs/${job.id}`} className="block">
-            <h3 className="text-lg font-bold text-secondary-900 mb-1 group-hover:text-accent-600 transition-colors">{job.title}</h3>
+            <h3 className="text-lg font-bold text-secondary-900 mb-1 group-hover:text-secondary-700 transition-colors">{job.title}</h3>
           </Link>
           <p className="text-secondary-500 text-sm font-medium mb-4">{job.company}</p>
           <div className="flex flex-wrap gap-3 text-sm text-secondary-600 mb-6">

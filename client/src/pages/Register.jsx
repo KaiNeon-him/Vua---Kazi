@@ -30,7 +30,7 @@ export default function Register() {
     <div className="min-h-[calc(100vh-160px)] flex items-center justify-center px-4">
       <div className="card w-full max-w-md">
         <div className="text-center mb-10">
-          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-accent-600 to-emerald-600 text-white font-bold text-2xl mx-auto mb-5 shadow-lg shadow-accent-500/30">
+          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-secondary-800 to-secondary-900 text-white font-bold text-2xl mx-auto mb-5 shadow-lg shadow-secondary-800/20">
             VK
           </div>
           <h2 className="text-3xl font-bold text-secondary-900 mb-2">Create account</h2>
@@ -72,7 +72,7 @@ export default function Register() {
         </form>
         <p className="mt-10 text-center text-sm text-secondary-600">
           Already have an account?{' '}
-          <Link to="/login" className="text-accent-600 font-medium hover:underline">Sign in</Link>
+          <Link to="/login" className="text-secondary-600 font-medium hover:underline">Sign in</Link>
         </p>
       </div>
     </div>

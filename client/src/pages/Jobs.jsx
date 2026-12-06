@@ -65,7 +65,7 @@ export default function Jobs() {
   if (loading) return (
     <div className="container-wide section">
       <div className="flex flex-col items-center justify-center py-24">
-        <div className="flex h-10 w-10 rounded-full border-2 border-accent-600 border-t-transparent animate-spin mb-6"></div>
+        <div className="flex h-10 w-10 rounded-full border-2 border-secondary-600 border-t-transparent animate-spin mb-6"></div>
         <p className="text-secondary-500 text-lg">Loading jobs&hellip;</p>
       </div>
     </div>
@@ -104,7 +104,7 @@ export default function Jobs() {
           </div>
         </form>
         <div className="mt-6 flex flex-wrap gap-3 text-sm">
-          <button onClick={() => setParam('remote', params.remote ? '' : 'true')} className={`px-4 py-2 rounded-xl border ${params.remote ? 'bg-accent-600 border-accent-600 text-white' : 'border-secondary-200 text-secondary-600 hover:bg-secondary-50'}`}>Remote only</button>
+          <button onClick={() => setParam('remote', params.remote ? '' : 'true')} className={`px-4 py-2 rounded-xl border ${params.remote ? 'bg-secondary-800 border-secondary-600 text-white' : 'border-secondary-200 text-secondary-600 hover:bg-secondary-50'}`}>Remote only</button>
           <button onClick={() => setView(view === 'grid' ? 'list' : 'grid')} className="px-4 py-2 rounded-xl border border-secondary-200 text-secondary-600 hover:bg-secondary-50">{view === 'grid' ? <List className="h-5 w-5 mr-2" /> : <Grid className="h-5 w-5 mr-2" />}List view</button>
         </div>
       </div>
@@ -113,7 +113,7 @@ export default function Jobs() {
         <h2 className="text-2xl font-bold text-secondary-900">{total.toLocaleString()} results</h2>
         <div className="flex items-center gap-3">
           <span className="text-xs font-semibold text-secondary-400 uppercase tracking-wider">Sort by</span>
-          <select className="input w-auto text-sm border-secondary-200 focus:ring-accent-600">
+          <select className="input w-auto text-sm border-secondary-200 focus:ring-secondary-600">
             <option>Newest first</option>
             <option>Salary: high to low</option>
             <option>Salary: low to high</option>

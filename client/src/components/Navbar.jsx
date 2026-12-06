@@ -18,18 +18,18 @@ export default function Navbar() {
             </Link>
 
           <div className="hidden md:flex items-center gap-6">
-            <Link to="/jobs" className="text-sm font-medium text-secondary-600 hover:text-accent-600 transition-colors">Jobs</Link>
-            <Link to="/employer" className="text-sm font-medium text-secondary-600 hover:text-accent-600 transition-colors">Post a Job</Link>
+            <Link to="/jobs" className="text-sm font-medium text-secondary-600 hover:text-secondary-700 transition-colors">Jobs</Link>
+            <Link to="/employer" className="text-sm font-medium text-secondary-600 hover:text-secondary-700 transition-colors">Post a Job</Link>
             {user ? (
               <>
-                <Link to="/applications" className="text-sm font-medium text-secondary-600 hover:text-accent-600 transition-colors">My Applications</Link>
-                {user.role === 'employer' && <Link to="/employer/dashboard" className="text-sm font-medium text-secondary-600 hover:text-accent-600 transition-colors">Employer Dashboard</Link>}
-                {user.role === 'admin' && <Link to="/admin" className="text-sm font-medium text-secondary-600 hover:text-accent-600 transition-colors">Admin</Link>}
+                <Link to="/applications" className="text-sm font-medium text-secondary-600 hover:text-secondary-700 transition-colors">My Applications</Link>
+                {user.role === 'employer' && <Link to="/employer/dashboard" className="text-sm font-medium text-secondary-600 hover:text-secondary-700 transition-colors">Employer Dashboard</Link>}
+                {user.role === 'admin' && <Link to="/admin" className="text-sm font-medium text-secondary-600 hover:text-secondary-700 transition-colors">Admin</Link>}
                 <button onClick={logout} className="text-sm font-medium text-secondary-600 hover:text-red-600 transition-colors">Sign out</button>
               </>
             ) : (
               <>
-                <Link to="/login" className="text-sm font-medium text-secondary-600 hover:text-accent-600 transition-colors">Sign in</Link>
+                <Link to="/login" className="text-sm font-medium text-secondary-600 hover:text-secondary-700 transition-colors">Sign in</Link>
                 <Link to="/register" className="btn-primary">Join free</Link>
               </>
             )}
@@ -62,3 +62,4 @@ export default function Navbar() {
     </nav>
   );
 }
+

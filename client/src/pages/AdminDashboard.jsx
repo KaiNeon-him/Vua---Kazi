@@ -6,7 +6,7 @@ const statCards = [
   { label: 'Users', icon: User, valueKey: 'users', color: 'text-indigo-600', bg: 'bg-indigo-50' },
   { label: 'Job seekers', icon: User, valueKey: 'job_seekers', color: 'text-blue-600', bg: 'bg-blue-50' },
   { label: 'Employers', icon: Building2, valueKey: 'employers', color: 'text-purple-600', bg: 'bg-purple-50' },
-  { label: 'Jobs', icon: Briefcase, valueKey: 'jobs', color: 'text-accent-600', bg: 'bg-accent-50' },
+  { label: 'Jobs', icon: Briefcase, valueKey: 'jobs', color: 'text-secondary-600', bg: 'bg-secondary-100' },
 ];
 
 export default function AdminDashboard() {

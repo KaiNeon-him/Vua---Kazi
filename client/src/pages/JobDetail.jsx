@@ -44,7 +44,7 @@ export default function JobDetail() {
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-12">
-      <Link to="/jobs" className="inline-flex items-center gap-1.5 text-sm text-accent-600 hover:text-accent-700 mb-8">
+      <Link to="/jobs" className="inline-flex items-center gap-1.5 text-sm text-secondary-600 hover:text-secondary-800 mb-8">
         <ArrowLeft className="h-4 w-4" /> Back to jobs
       </Link>
 
@@ -56,7 +56,7 @@ export default function JobDetail() {
           <div className="flex-1">
             <div className="flex items-center gap-2 mb-2">
               {job.company?.verified && (
-                <span className="flex items-center gap-1.5 text-xs text-accent-600 bg-accent-50 rounded-full px-2.5 py-0.5 border border-accent-100">
+                <span className="flex items-center gap-1.5 text-xs text-secondary-600 bg-secondary-100 rounded-full px-2.5 py-0.5 border border-secondary-100">
                   <CheckCircle2 className="h-3 w-3" /> Verified employer
                 </span>
               )}
@@ -77,7 +77,7 @@ export default function JobDetail() {
                   <DollarSign className="h-4 w-4 text-secondary-400" />
                   <span className="text-sm font-medium text-secondary-900">Salary</span>
                 </div>
-                <p className="text-sm font-bold text-accent-600">
+                <p className="text-sm font-bold text-secondary-600">
                   {(job.salary_min && job.salary_max) ? `$${job.salary_min.toLocaleString()} - $${job.salary_max.toLocaleString()}` : 'Not disclosed'}
                 </p>
               </div>
@@ -113,10 +113,10 @@ export default function JobDetail() {
       {user && user.role === 'job_seeker' && (
         <div className="mt-12 card">
           <div className="flex items-center gap-3 mb-8">
-            <Briefcase className="h-5 w-5 text-accent-600" />
+            <Briefcase className="h-5 w-5 text-secondary-600" />
             <h2 className="text-xl font-bold text-secondary-900">Apply for this job</h2>
           </div>
-          {message && <div className={`mb-6 p-4 rounded-xl text-sm ${message.includes('successfully') ? 'bg-accent-50 text-accent-700 border border-accent-100' : 'bg-red-50 text-red-700 border border-red-100'}`}>{message}</div>}
+          {message && <div className={`mb-6 p-4 rounded-xl text-sm ${message.includes('successfully') ? 'bg-secondary-100 text-secondary-700 border border-secondary-100' : 'bg-red-50 text-red-700 border border-red-100'}`}>{message}</div>}
           <form onSubmit={apply} className="space-y-5">
             <div>
               <label className="block text-sm font-medium text-secondary-700 mb-2">Cover letter</label>

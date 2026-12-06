@@ -5,7 +5,7 @@ const statusStyle = {
   applied: 'bg-blue-50 text-blue-700 border-blue-100',
   reviewed: 'bg-amber-50 text-amber-700 border-amber-100',
   interview: 'bg-purple-50 text-purple-700 border-purple-100',
-  hired: 'bg-accent-50 text-accent-700 border-accent-100',
+  hired: 'bg-secondary-100 text-secondary-700 border-secondary-100',
   rejected: 'bg-red-50 text-red-700 border-red-100',
   withdrawn: 'bg-secondary-50 text-secondary-700 border-secondary-100',
 };
@@ -13,7 +13,7 @@ const statusStyle = {
 export default function ApplicationCard({ application }) {
   const style = statusStyle[application.status] || statusStyle.applied;
   return (
-    <article className="card group border-secondary-100 hover:border-accent-200/50">
+    <article className="card group border-secondary-100 hover:border-secondary-200/50">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 mb-2">
@@ -21,7 +21,7 @@ export default function ApplicationCard({ application }) {
               <Briefcase className="h-4 w-4" />
             </div>
             <div>
-              <Link to={`/jobs/${application.job_id}`} className="font-bold text-secondary-900 group-hover:text-accent-600 transition-colors">
+              <Link to={`/jobs/${application.job_id}`} className="font-bold text-secondary-900 group-hover:text-secondary-700 transition-colors">
                 {application.job?.title || 'Job Application'}
               </Link>
               <p className="text-sm text-secondary-500">{application.job?.company || ''}</p>

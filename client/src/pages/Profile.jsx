@@ -52,10 +52,10 @@ export default function Profile() {
           <ArrowLeft className="h-4 w-4 mr-1" /> Back to jobs
         </Link>
       </div>
-      {message && <div className={`mb-8 p-4 rounded-xl text-sm ${message.includes('updated') ? 'bg-accent-50 text-accent-700 border border-accent-100' : 'bg-red-50 text-red-700 border border-red-100'}`}>{message}</div>}
+      {message && <div className={`mb-8 p-4 rounded-xl text-sm ${message.includes('updated') ? 'bg-secondary-100 text-secondary-700 border border-secondary-100' : 'bg-red-50 text-red-700 border border-red-100'}`}>{message}</div>}
       <div className="card">
         <div className="flex items-center gap-3 mb-8">
-          <User className="h-5 w-5 text-accent-600" />
+          <User className="h-5 w-5 text-secondary-600" />
           <h2 className="text-xl font-bold text-secondary-900">Account details</h2>
         </div>
         <form onSubmit={handleSubmit} className="space-y-6">
@@ -99,7 +99,7 @@ export default function Profile() {
 
       <div className="mt-12 card">
         <div className="flex items-center gap-3 mb-8">
-          <Save className="h-5 w-5 text-accent-600" />
+          <Save className="h-5 w-5 text-secondary-600" />
           <h2 className="text-xl font-bold text-secondary-900">Resumes</h2>
         </div>
         <div className="space-y-4">

@@ -33,7 +33,7 @@ export default function PostJob() {
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-12">
-      <Link to="/employer/dashboard" className="inline-flex items-center gap-1.5 text-sm text-accent-600 hover:text-accent-700 mb-8">
+      <Link to="/employer/dashboard" className="inline-flex items-center gap-1.5 text-sm text-secondary-600 hover:text-secondary-800 mb-8">
         <ArrowLeft className="h-4 w-4" /> Back to dashboard
       </Link>
 

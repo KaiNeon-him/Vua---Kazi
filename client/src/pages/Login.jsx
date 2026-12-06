@@ -31,7 +31,7 @@ export default function Login() {
     <div className="min-h-[calc(100vh-160px)] flex items-center justify-center px-4">
       <div className="card w-full max-w-md">
         <div className="text-center mb-10">
-          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-accent-600 to-emerald-600 text-white font-bold text-2xl mx-auto mb-5 shadow-lg shadow-accent-500/30">
+          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-secondary-800 to-secondary-900 text-white font-bold text-2xl mx-auto mb-5 shadow-lg shadow-secondary-800/20">
             VK
           </div>
           <h2 className="text-3xl font-bold text-secondary-900 mb-2">Welcome back</h2>
@@ -59,7 +59,7 @@ export default function Login() {
         </form>
         <p className="mt-10 text-center text-sm text-secondary-600">
           Don't have an account?{' '}
-          <Link to="/register" className="text-accent-600 font-medium hover:underline">Create one</Link>
+          <Link to="/register" className="text-secondary-600 font-medium hover:underline">Create one</Link>
         </p>
         <div className="mt-8 pt-8 border-t border-secondary-200 text-center text-xs text-secondary-400">
           Demo: seeker@vua-kazi.dev / employer@vua-kazi.dev / admin@vua-kazi.dev (password: password123)

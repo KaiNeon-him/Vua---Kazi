@@ -43,13 +43,13 @@ export default function ApplyJob() {
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-12">
-      <Link to={`/jobs/${id}`} className="inline-flex items-center gap-1.5 text-sm text-accent-600 hover:text-accent-700 mb-8">
+      <Link to={`/jobs/${id}`} className="inline-flex items-center gap-1.5 text-sm text-secondary-600 hover:text-secondary-800 mb-8">
         <ArrowLeft className="h-4 w-4" /> Back to job
       </Link>
 
       <div className="card">
         <div className="flex items-center gap-3 mb-4">
-          <Briefcase className="h-5 w-5 text-accent-600" />
+          <Briefcase className="h-5 w-5 text-secondary-600" />
           <h2 className="text-xl font-bold text-secondary-900">Apply for this job</h2>
         </div>
         <div className="flex items-center gap-3 text-sm text-secondary-600 mb-8">
@@ -63,7 +63,7 @@ export default function ApplyJob() {
             <span>{job.location}</span>
           </div>
         </div>
-        {message && <div className={`mb-6 p-4 rounded-xl text-sm ${message.includes('successfully') ? 'bg-accent-50 text-accent-700 border border-accent-100' : 'bg-red-50 text-red-700 border border-red-100'}`}>{message}</div>}
+        {message && <div className={`mb-6 p-4 rounded-xl text-sm ${message.includes('successfully') ? 'bg-secondary-100 text-secondary-700 border border-secondary-100' : 'bg-red-50 text-red-700 border border-red-100'}`}>{message}</div>}
         <form onSubmit={apply} className="space-y-5">
           <div>
             <label className="block text-sm font-medium text-secondary-700 mb-2">Cover letter</label>

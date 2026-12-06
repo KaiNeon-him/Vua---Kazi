@@ -36,7 +36,7 @@ export default function EmployerDashboard() {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-5 mb-10">
         <div className="p-6 rounded-2xl bg-white border border-secondary-200 shadow-sm">
           <div className="flex items-center justify-between mb-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-50 text-accent-600">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-secondary-100 text-secondary-600">
               <Briefcase className="h-5 w-5" />
             </div>
             <span className="text-xs font-semibold text-secondary-400 uppercase tracking-wider">Active jobs</span>
