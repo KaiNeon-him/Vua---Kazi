@@ -43,20 +43,23 @@ export default function Home() {
     <div className="container-wide">
       {/* Hero */}
       <section className="relative pt-24 md:pt-36 pb-20 md:pb-28 overflow-hidden">
+        <div className="blob blob-1" />
+        <div className="blob blob-2" />
+        <div className="blob blob-3" />
         <div className="absolute inset-0 bg-secondary-800/40 -z-10" />
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent-600/20 text-accent-400 text-sm font-semibold mb-10 border border-accent-600/30">
             <Building2 className="h-4 w-4" /> 10,000+ jobs available
           </div>
-          <h1 className="text-5xl md:text-7xl font-bold text-secondary-50 mb-8 tracking-tight text-balance leading-tight">
-            Find work that <span className="text-secondary-400">pays what you&rsquo;re worth</span>
+          <h1 className="text-5xl md:text-7xl font-bold text-secondary-50 mb-8 tracking-tight text-balance leading-tight glow-text">
+            Find work that <span className="text-accent-400">pays what you&rsquo;re worth</span>
           </h1>
           <p className="text-xl text-secondary-400 mb-12 max-w-2xl mx-auto leading-relaxed">
             From entry-level to executive, across every industry and income level. Search, apply, and get hired &mdash; all in one place.
           </p>
 
           {/* In-hero job search */}
-          <div className="card-dark max-w-xl mx-auto px-10 py-10 shadow-2xl">
+          <div className="card-dark max-w-xl mx-auto px-10 py-10 shadow-2xl float">
             <form onSubmit={(e) => { e.preventDefault(); }} className="grid grid-cols-1 md:grid-cols-4 gap-4">
               <div className="relative">
                 <MapPin className="input-icon text-secondary-400" />
@@ -77,10 +80,10 @@ export default function Home() {
 
           {/* Dual audience CTAs */}
           <div className="mt-14 flex flex-col sm:flex-row gap-4 justify-center">
-            <Link to="/register?role=job_seeker" className="btn-primary px-10 py-4 text-base flex items-center justify-center gap-2">
+            <Link to="/register?role=job_seeker" className="btn-primary px-10 py-4 text-base flex items-center justify-center gap-2 float">
               <ArrowRight className="h-5 w-5" /> I&rsquo;m looking for work
             </Link>
-            <Link to="/employer" className="btn-secondary px-10 py-4 text-base flex items-center justify-center gap-2">
+            <Link to="/employer" className="btn-secondary px-10 py-4 text-base flex items-center justify-center gap-2 float">
               <Building2 className="h-5 w-5" /> I&rsquo;m hiring
             </Link>
           </div>
